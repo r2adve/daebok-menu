@@ -66,13 +66,22 @@
     .language-heading{text-align:center;font-size:16px;margin:0 0 12px;color:var(--muted)}
     .language-choice:hover,.language-link:hover{border-color:var(--red)}
     @media print{.language-link{display:none}}
+
+    /* Compact, single-row menu header */
+    .menu-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
+    html .menu-header .title{flex:1;min-width:0;margin:0;font-size:clamp(17px,5.1vw,24px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
+    html .menu-header .language-link{flex:none;min-height:38px;margin:0;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap}
+    nav{padding-top:6px;padding-bottom:6px}
+    nav a{min-height:44px}
+    main{padding-top:14px}
+    @media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
+    @media print{html .menu-header .language-link{display:none}}
+
 </style>
 </head>
 <body>
 <div class="shell">
-<header><h1 class="title">Daebok 五花肉</h1>
-    <p class="subtitle">菜单</p>
-    <a class="language-link" href="index.html">选择语言 · 🌐</a></header>
+<header class="menu-header"><h1 class="title">Daebok 五花肉</h1><a class="language-link" href="index.html">选择语言</a></header>
 <nav aria-label="菜单分类"><a href="#pork" data-page="pork" aria-current="page">猪肉</a><a href="#beef" data-page="beef">牛肉与套餐</a><a href="#sides" data-page="sides">配菜与饮品</a></nav>
 <main>
 <section class="page" id="pork" aria-labelledby="pork-heading">
