@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<title>대복삼겹 · Select language</title>
+<style>
+    :root{--paper:#f7f3ec;--surface:#fffdf9;--ink:#27231f;--muted:#77706a;--red:#ad2d28;--line:#e2d9cc}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:85px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+    a{color:inherit;text-decoration:none}
+    .shell{max-width:580px;margin:auto}
+    header{padding:32px 22px 22px;text-align:center}
+    .title{font-size:clamp(30px,8vw,42px);font-weight:900;letter-spacing:-.07em;margin:0;line-height:1.15}
+    .subtitle{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.3em}
+    nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+    nav a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;border-radius:7px;font-size:14px;font-weight:750;color:var(--muted);line-height:1.35;padding:7px 3px}
+    nav a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+    nav a:focus-visible, .pager a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+    main{padding:20px 16px 30px}
+    section.page{margin:0 0 28px}
+    .page[hidden]{display:none!important}
+    .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 13px}
+    h2{font-size:26px;line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:850}
+    .unit{font-size:11px;color:var(--muted);white-space:nowrap}
+    .menu-list{list-style:none;margin:0;padding:0 17px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+    .menu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+    .menu-row:last-child{border-bottom:0}
+    .name{font-size:17px;font-weight:760;letter-spacing:-.045em;line-height:1.4;overflow-wrap:anywhere}
+    .weight{font-size:12px;color:var(--muted);font-weight:550;white-space:nowrap;margin-left:4px;letter-spacing:0}
+    .detail{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px;display:block}
+    .price{color:var(--red);font-size:19px;font-weight:850;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .self{font-size:11px;color:var(--red);font-weight:700;white-space:nowrap;margin-left:4px}
+    .group{margin-top:25px}
+    .sets{background:#faf0d5;border-color:#e1cfa9}
+    .sets .menu-row{border-color:#e1cfa9}
+    .notice{background:var(--red);color:white;padding:13px 16px;border-radius:9px;font-size:14px;font-weight:650;line-height:1.5;margin:0 0 16px;text-align:center}
+    .notice strong{color:#ffda81;font-weight:900}
+    .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:21px}
+    .pager a{display:block;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:750}
+    .pager a:last-child{margin-left:auto}
+    footer{padding:0 16px max(24px, env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:350px){main{padding:16px 10px 24px}.menu-list{padding:0 12px}.name{font-size:15px}.price{font-size:17px}.menu-row{gap:6px}.weight{font-size:11px}nav{padding-inline:7px}nav a{font-size:12px}}
+    @media(min-width:700px){.shell{margin:30px auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:clip}body{background:#e9e1d5}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+    @media print{body,.shell{background:white;border:0;max-width:none;margin:0}nav,.pager,footer{display:none}.page[hidden]{display:block!important}section.page{break-before:page}section.page:first-child{break-before:auto}.menu-row{break-inside:avoid}}
+  
+    .language-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;margin-top:12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);font-size:13px;font-weight:700}
+    .language-link:focus-visible,.language-choice:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+    .korean-name{display:block;color:var(--muted);font-weight:500;font-size:12px;line-height:1.4;margin-top:3px;letter-spacing:0}
+    .menu-row div{min-width:0}
+    .name{letter-spacing:-.025em}
+    .weight{display:inline-block;margin-left:4px;max-width:100%}
+    .title{overflow-wrap:anywhere;letter-spacing:-.04em}
+    html:not([lang="ko"]) body{word-break:normal}
+    html:not([lang="ko"]) .name{letter-spacing:0}
+    html:not([lang="ko"]) .title{font-size:clamp(25px,7vw,36px);letter-spacing:-.04em}
+    html:not([lang="ko"]) .pager a{font-size:12px}
+    .pager a{max-width:70%;overflow-wrap:anywhere}
+    .language-list{display:grid;gap:12px;padding:10px 0 25px}
+    .language-choice{display:flex;align-items:center;justify-content:space-between;min-height:68px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 19px;font-size:20px;font-weight:750}
+    .language-choice small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:4px}
+    .language-choice .arrow{color:var(--red);font-size:24px}
+    .language-heading{text-align:center;font-size:16px;margin:0 0 12px;color:var(--muted)}
+    .language-choice:hover,.language-link:hover{border-color:var(--red)}
+    @media print{.language-link{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><h1 class="title">대복삼겹</h1><p class="subtitle">DAEBOK SAMGYEOP · MENU</p></header>
+<main><h2 class="language-heading">언어 선택 · Select language</h2><div class="language-list"><a class="language-choice" href="menu-ko.html" lang="ko" hreflang="ko"><span>한국어<small>Korean</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="language-choice" href="menu-en.html" lang="en" hreflang="en"><span>English</span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="language-choice" href="menu-ja.html" lang="ja" hreflang="ja"><span>日本語<small>Japanese</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="language-choice" href="menu-zh.html" lang="zh-CN" hreflang="zh-CN"><span>简体中文<small>Simplified Chinese</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="language-choice" href="menu-vi.html" lang="vi" hreflang="vi"><span>Tiếng Việt<small>Vietnamese</small></span><span class="arrow" aria-hidden="true">›</span></a></div></main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<title>Daebok 五花肉 · 菜单</title>
+<style>
+    :root{--paper:#f7f3ec;--surface:#fffdf9;--ink:#27231f;--muted:#77706a;--red:#ad2d28;--line:#e2d9cc}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:85px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+    a{color:inherit;text-decoration:none}
+    .shell{max-width:580px;margin:auto}
+    header{padding:32px 22px 22px;text-align:center}
+    .title{font-size:clamp(30px,8vw,42px);font-weight:900;letter-spacing:-.07em;margin:0;line-height:1.15}
+    .subtitle{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.3em}
+    nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+    nav a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;border-radius:7px;font-size:14px;font-weight:750;color:var(--muted);line-height:1.35;padding:7px 3px}
+    nav a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+    nav a:focus-visible, .pager a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+    main{padding:20px 16px 30px}
+    section.page{margin:0 0 28px}
+    .page[hidden]{display:none!important}
+    .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 13px}
+    h2{font-size:26px;line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:850}
+    .unit{font-size:11px;color:var(--muted);white-space:nowrap}
+    .menu-list{list-style:none;margin:0;padding:0 17px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+    .menu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+    .menu-row:last-child{border-bottom:0}
+    .name{font-size:17px;font-weight:760;letter-spacing:-.045em;line-height:1.4;overflow-wrap:anywhere}
+    .weight{font-size:12px;color:var(--muted);font-weight:550;white-space:nowrap;margin-left:4px;letter-spacing:0}
+    .detail{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px;display:block}
+    .price{color:var(--red);font-size:19px;font-weight:850;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .self{font-size:11px;color:var(--red);font-weight:700;white-space:nowrap;margin-left:4px}
+    .group{margin-top:25px}
+    .sets{background:#faf0d5;border-color:#e1cfa9}
+    .sets .menu-row{border-color:#e1cfa9}
+    .notice{background:var(--red);color:white;padding:13px 16px;border-radius:9px;font-size:14px;font-weight:650;line-height:1.5;margin:0 0 16px;text-align:center}
+    .notice strong{color:#ffda81;font-weight:900}
+    .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:21px}
+    .pager a{display:block;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:750}
+    .pager a:last-child{margin-left:auto}
+    footer{padding:0 16px max(24px, env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:350px){main{padding:16px 10px 24px}.menu-list{padding:0 12px}.name{font-size:15px}.price{font-size:17px}.menu-row{gap:6px}.weight{font-size:11px}nav{padding-inline:7px}nav a{font-size:12px}}
+    @media(min-width:700px){.shell{margin:30px auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:clip}body{background:#e9e1d5}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+    @media print{body,.shell{background:white;border:0;max-width:none;margin:0}nav,.pager,footer{display:none}.page[hidden]{display:block!important}section.page{break-before:page}section.page:first-child{break-before:auto}.menu-row{break-inside:avoid}}
+  
+    .language-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;margin-top:12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);font-size:13px;font-weight:700}
+    .language-link:focus-visible,.language-choice:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+    .korean-name{display:block;color:var(--muted);font-weight:500;font-size:12px;line-height:1.4;margin-top:3px;letter-spacing:0}
+    .menu-row div{min-width:0}
+    .name{letter-spacing:-.025em}
+    .weight{display:inline-block;margin-left:4px;max-width:100%}
+    .title{overflow-wrap:anywhere;letter-spacing:-.04em}
+    html:not([lang="ko"]) body{word-break:normal}
+    html:not([lang="ko"]) .name{letter-spacing:0}
+    html:not([lang="ko"]) .title{font-size:clamp(25px,7vw,36px);letter-spacing:-.04em}
+    html:not([lang="ko"]) .pager a{font-size:12px}
+    .pager a{max-width:70%;overflow-wrap:anywhere}
+    .language-list{display:grid;gap:12px;padding:10px 0 25px}
+    .language-choice{display:flex;align-items:center;justify-content:space-between;min-height:68px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 19px;font-size:20px;font-weight:750}
+    .language-choice small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:4px}
+    .language-choice .arrow{color:var(--red);font-size:24px}
+    .language-heading{text-align:center;font-size:16px;margin:0 0 12px;color:var(--muted)}
+    .language-choice:hover,.language-link:hover{border-color:var(--red)}
+    @media print{.language-link{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><h1 class="title">Daebok 五花肉</h1>
+    <p class="subtitle">菜单</p>
+    <a class="language-link" href="index.html">选择语言 · 🌐</a></header>
+<nav aria-label="菜单分类"><a href="#pork" data-page="pork" aria-current="page">猪肉</a><a href="#beef" data-page="beef">牛肉与套餐</a><a href="#sides" data-page="sides">配菜与饮品</a></nav>
+<main>
+<section class="page" id="pork" aria-labelledby="pork-heading">
+<div class="section-heading"><h2 id='pork-heading'>猪肉</h2><span class=unit>价格单位：韩元</span></div><div class="notice">首次点单薄切五花肉或薄切牛五花肉需点 <strong>5份</strong></div><ul class="menu-list">
+  <li class="menu-row"><div class="name">猪肉拼盘 <span class="weight">600g</span><span class="korean-name" lang="ko">돼지한판</span></div><span class="price">39,000</span></li>
+  <li class="menu-row"><div class="name">薄切猪五花肉 <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">韩国产</span></div><span class="price">4,300</span></li>
+  <li class="menu-row"><div class="name">韩式辣酱薄切五花肉 <span class="weight">100g</span><span class="korean-name" lang="ko">고추장매운대패</span><span class="detail">韩国产</span></div><span class="price">5,300</span></li>
+  <li class="menu-row"><div class="name">冷冻五花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">进口</span></div><span class="price">7,800</span></li>
+  <li class="menu-row"><div class="name">新鲜五花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">韩国产</span></div><span class="price">11,900</span></li>
+  <li class="menu-row"><div class="name">新鲜猪梅花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">생목살</span><span class="detail">韩国产</span></div><span class="price">11,900</span></li>
+  <li class="menu-row"><div class="name">猪横膈膜肉 <span class="weight">120g</span><span class="korean-name" lang="ko">갈매기살</span><span class="detail">韩国产</span></div><span class="price">11,900</span></li>
+  <li class="menu-row"><div class="name">猪颈肉 <span class="weight">120g</span><span class="korean-name" lang="ko">항정살</span><span class="detail">进口</span></div><span class="price">11,900</span></li>
+  <li class="menu-row"><div class="name">猪皮 <span class="weight">150g</span><span class="korean-name" lang="ko">돼지껍데기</span><span class="detail">韩国产</span></div><span class="price">6,900</span></li>
+  <li class="menu-row"><div class="name">猪五花肉卷虾 <span class="weight">8个</span><span class="korean-name" lang="ko">새우품은대패말이</span></div><span class="price">6,900</span></li>
+  <li class="menu-row"><div class="name">猪五花肉卷金针菇 <span class="weight">8个</span><span class="korean-name" lang="ko">팽이품은대패말이</span></div><span class="price">6,900</span></li>
+</ul>
+<div class="pager"><a href="#beef">牛肉与套餐　›</a></div>
+</section>
+<section class="page" id="beef" aria-labelledby="beef-heading">
+<div class="section-heading"><h2 id='beef-heading'>牛肉</h2><span class=unit>价格单位：韩元</span></div><div class="notice">首次点单薄切五花肉或薄切牛五花肉需点 <strong>5份</strong></div><ul class="menu-list">
+  <li class="menu-row"><div class="name">薄切牛胸肉 <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">美国产／进口</span></div><span class="price">6,900</span></li>
+  <li class="menu-row"><div class="name">薄切牛五花肉 <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">美国产／进口</span></div><span class="price">5,500</span></li>
+  <li class="menu-row"><div class="name">无骨牛肋条肉 <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">美国产／进口</span></div><span class="price">11,900</span></li>
+</ul><div class="group"><div class="section-heading"><h2>套餐</h2></div><ul class="menu-list sets">
+  <li class="menu-row"><div class="name">Daebok 五花肉套餐1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">新鲜五花肉2份＋陈年泡菜</span></div><span class="price">25,900</span></li>
+  <li class="menu-row"><div class="name">Daebok 五花肉套餐2<span class="korean-name" lang="ko">대복삼겹 SET 2</span><span class="detail">新鲜五花肉2份＋什锦蘑菇</span></div><span class="price">25,900</span></li>
+</ul></div>
+<div class="pager"><a href="#pork">‹　猪肉</a><a href="#sides">配菜与饮品　›</a></div>
+</section>
+<section class="page" id="sides" aria-labelledby="sides-heading">
+<div class="section-heading"><h2 id='sides-heading'>配菜</h2><span class=unit>价格单位：韩元</span></div><ul class="menu-list">
+  <li class="menu-row"><div class="name">Daebok 韩式大酱汤<span class="korean-name" lang="ko">대복된장찌개</span></div><span class="price">3,000</span></li>
+  <li class="menu-row"><div class="name">什锦蘑菇<span class="korean-name" lang="ko">모듬버섯</span></div><span class="price">3,900</span></li>
+  <li class="menu-row"><div class="name">水冷面<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,000</span></li>
+  <li class="menu-row"><div class="name">韩式辣拌冷面<span class="korean-name" lang="ko">비빔냉면</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">锅煮方便面 <span class="self">自助</span><span class="korean-name" lang="ko">냄비라면</span></div><span class="price">3,000</span></li>
+  <li class="menu-row"><div class="name">韩式蒸蛋<span class="korean-name" lang="ko">계란찜</span></div><span class="price">3,000</span></li>
+  <li class="menu-row"><div class="name">飞鱼籽饭团 <span class="self">自助</span><span class="korean-name" lang="ko">날치알주먹밥</span></div><span class="price">3,000</span></li>
+  <li class="menu-row"><div class="name">炒饭 <span class="self">自助</span><span class="korean-name" lang="ko">볶음밥</span></div><span class="price">2,000</span></li>
+  <li class="menu-row"><div class="name">烤奶酪<span class="korean-name" lang="ko">굽는치즈</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">加面<span class="korean-name" lang="ko">라면사리</span></div><span class="price">2,000</span></li>
+  <li class="menu-row"><div class="name">米饭<span class="korean-name" lang="ko">공기밥</span></div><span class="price">1,000</span></li>
+</ul><div class="group"><div class="section-heading"><h2>饮品</h2></div><ul class="menu-list">
+  <li class="menu-row"><div class="name">韩式烧酒<span class="korean-name" lang="ko">소주</span></div><span class="price">4,000</span></li>
+  <li class="menu-row"><div class="name">啤酒<span class="korean-name" lang="ko">맥주</span></div><span class="price">4,000</span></li>
+  <li class="menu-row"><div class="name">马格利米酒<span class="korean-name" lang="ko">막걸리</span></div><span class="price">4,000</span></li>
+  <li class="menu-row"><div class="name">清河米酒（星／清）<span class="korean-name" lang="ko">청하 (별·청)</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">覆盆子酒<span class="korean-name" lang="ko">복분자</span></div><span class="price">13,000</span></li>
+  <li class="menu-row"><div class="name">软饮<span class="korean-name" lang="ko">음료수</span></div><span class="price">2,000</span></li>
+</ul></div>
+<div class="pager"><a href="#beef">‹　牛肉与套餐</a><a href="#pork">返回猪肉菜单　›</a></div>
+</section>
+</main>
+<footer lang="ko">대복삼겹</footer>
+</div>
+<script>
+  // 한 HTML 파일에서 세 개 메뉴 화면을 전환합니다.
+  // 해시 주소 예: menu.html#beef (소고기 페이지 직접 열기)
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const navLinks = Array.from(document.querySelectorAll('nav [data-page]'));
+  function showPage(shouldScroll = true) {
+    const hash = location.hash.slice(1);
+    const target = pages.some(page => page.id === hash) ? hash : 'pork';
+    pages.forEach(page => { page.hidden = page.id !== target; });
+    navLinks.forEach(link => {
+      if (link.dataset.page === target) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (shouldScroll) window.scrollTo({top: 0, behavior: 'auto'});
+  }
+  window.addEventListener('hashchange', () => showPage());
+  showPage(false);
+  // 이미 선택된 분류를 다시 누르면 페이지 맨 위로 이동합니다.
+  navLinks.forEach(link => link.addEventListener('click', () => {
+    if (location.hash === link.hash || (link.dataset.page === 'pork' && !location.hash)) {
+      window.scrollTo({top: 0, behavior: 'auto'});
+    }
+  }));
+</script>
+</body>
+</html>
