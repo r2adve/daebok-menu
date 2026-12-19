@@ -67,78 +67,83 @@
     .language-choice:hover,.language-link:hover{border-color:var(--red)}
     @media print{.language-link{display:none}}
 
-    /* Compact, single-row menu header */
-    .menu-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
-    html .menu-header .title{flex:1;min-width:0;margin:0;font-size:clamp(17px,5.1vw,24px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
-    html .menu-header .language-link{flex:none;min-height:38px;margin:0;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap}
-    nav{padding-top:6px;padding-bottom:6px}
-    nav a{min-height:44px}
-    main{padding-top:14px}
-    @media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
-    @media print{html .menu-header .language-link{display:none}}
-
+/* Compact, single-row menu header */
+.menu-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
+html .menu-header .title{flex:1;min-width:0;margin:0;font-size:clamp(17px,5.1vw,24px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
+html .menu-header .language-link{flex:none;min-height:38px;margin:0;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap}
+nav{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:6px;padding-bottom:6px}
+nav a{min-height:44px;font-size:13px;padding-inline:2px}
+main{padding-top:14px}
+@media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
+@media print{html .menu-header .language-link{display:none}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="menu-header"><h1 class="title">Daebok Samgyeop</h1><a class="language-link" href="index.html">Language</a></header>
-<nav aria-label="Menu categories"><a href="#pork" data-page="pork" aria-current="page">Pork</a><a href="#beef" data-page="beef">Beef &amp; Sets</a><a href="#sides" data-page="sides">Sides &amp; Drinks</a></nav>
+<nav aria-label="Menu categories"><a href="#pork" data-page="pork" aria-current="page">Pork</a><a href="#beef" data-page="beef">Beef</a><a href="#sides" data-page="sides">Sides</a><a href="#drinks" data-page="drinks">Drinks</a></nav>
 <main>
 <section class="page" id="pork" aria-labelledby="pork-heading">
-<div class="section-heading"><h2 id='pork-heading'>Pork</h2><span class=unit>Prices in KRW</span></div><div class="notice">First order of thin-sliced pork belly or beef belly: <strong>5 servings</strong></div><ul class="menu-list">
+<div class="section-heading"><h2 id='pork-heading'>Pork</h2><span class=unit>Prices in KRW</span></div><div class="notice">Thin-sliced pork belly when ordered alone: <strong>5 servings minimum</strong></div><ul class="menu-list">
   <li class="menu-row"><div class="name">Assorted Pork Platter <span class="weight">600g</span><span class="korean-name" lang="ko">돼지한판</span></div><span class="price">39,000</span></li>
   <li class="menu-row"><div class="name">Thin-Sliced Pork Belly <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">Product of Korea</span></div><span class="price">4,300</span></li>
   <li class="menu-row"><div class="name">Spicy Gochujang Pork Belly Slices <span class="weight">100g</span><span class="korean-name" lang="ko">고추장매운대패</span><span class="detail">Product of Korea</span></div><span class="price">5,300</span></li>
-  <li class="menu-row"><div class="name">Frozen Pork Belly <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">Imported</span></div><span class="price">7,800</span></li>
-  <li class="menu-row"><div class="name">Fresh Pork Belly <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">Product of Korea</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">Fresh Pork Collar <span class="weight">180g</span><span class="korean-name" lang="ko">생목살</span><span class="detail">Product of Korea</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">Pork Skirt Meat <span class="weight">120g</span><span class="korean-name" lang="ko">갈매기살</span><span class="detail">Product of Korea</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">Pork Jowl <span class="weight">120g</span><span class="korean-name" lang="ko">항정살</span><span class="detail">Imported</span></div><span class="price">11,900</span></li>
+  <li class="menu-row"><div class="name">Frozen Pork Belly <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">Imported · Minimum 3 servings when ordered alone</span></div><span class="price">7,800</span></li>
+  <li class="menu-row"><div class="name">Fresh Pork Belly <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">Product of Korea</span></div><span class="price">13,900</span></li>
+  <li class="menu-row"><div class="name">Fresh Pork Collar <span class="weight">180g</span><span class="korean-name" lang="ko">생목살</span><span class="detail">Product of Korea</span></div><span class="price">12,900</span></li>
+  <li class="menu-row"><div class="name">Pork Skirt Meat <span class="weight">120g</span><span class="korean-name" lang="ko">갈매기살</span><span class="detail">Product of Korea</span></div><span class="price">13,900</span></li>
+  <li class="menu-row"><div class="name">Pork Jowl <span class="weight">120g</span><span class="korean-name" lang="ko">항정살</span><span class="detail">Imported</span></div><span class="price">12,900</span></li>
   <li class="menu-row"><div class="name">Pork Skin <span class="weight">150g</span><span class="korean-name" lang="ko">돼지껍데기</span><span class="detail">Product of Korea</span></div><span class="price">6,900</span></li>
   <li class="menu-row"><div class="name">Shrimp Wrapped in Pork Belly <span class="weight">8 pieces</span><span class="korean-name" lang="ko">새우품은대패말이</span></div><span class="price">6,900</span></li>
   <li class="menu-row"><div class="name">Enoki Mushrooms Wrapped in Pork Belly <span class="weight">8 pieces</span><span class="korean-name" lang="ko">팽이품은대패말이</span></div><span class="price">6,900</span></li>
 </ul>
-<div class="pager"><a href="#beef">Beef &amp; Sets　›</a></div>
+<div class="pager"><a href="#beef">Beef　›</a></div>
 </section>
 <section class="page" id="beef" aria-labelledby="beef-heading">
-<div class="section-heading"><h2 id='beef-heading'>Beef</h2><span class=unit>Prices in KRW</span></div><div class="notice">First order of thin-sliced pork belly or beef belly: <strong>5 servings</strong></div><ul class="menu-list">
-  <li class="menu-row"><div class="name">Thin-Sliced Beef Brisket <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">USA / Imported</span></div><span class="price">6,900</span></li>
-  <li class="menu-row"><div class="name">Thin-Sliced Beef Belly <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">USA / Imported</span></div><span class="price">5,500</span></li>
-  <li class="menu-row"><div class="name">Boneless Beef Rib Meat <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">USA / Imported</span></div><span class="price">11,900</span></li>
+<div class="section-heading"><h2 id='beef-heading'>Beef</h2><span class=unit>Prices in KRW</span></div><div class="notice">Thin-sliced beef belly when ordered alone: <strong>4 servings minimum</strong></div><ul class="menu-list">
+  <li class="menu-row"><div class="name">Thin-Sliced Beef Brisket <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">USA / Imported · Minimum 3 servings when ordered alone</span></div><span class="price">8,900</span></li>
+  <li class="menu-row"><div class="name">Thin-Sliced Beef Belly <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">USA / Imported</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">Boneless Beef Rib Meat <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">USA / Imported</span></div><span class="price">13,900</span></li>
 </ul><div class="group"><div class="section-heading"><h2>Set Menus</h2></div><ul class="menu-list sets">
-  <li class="menu-row"><div class="name">Daebok Pork Belly Set 1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">2 servings of fresh pork belly + aged kimchi</span></div><span class="price">25,900</span></li>
-  <li class="menu-row"><div class="name">Daebok Pork Belly Set 2<span class="korean-name" lang="ko">대복삼겹 SET 2</span><span class="detail">2 servings of fresh pork belly + assorted mushrooms</span></div><span class="price">25,900</span></li>
+  <li class="menu-row"><div class="name">Daebok Pork Belly Set 1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">2 servings of fresh pork belly + aged kimchi</span></div><span class="price">29,000</span></li>
+  <li class="menu-row"><div class="name">Daebok Pork Belly Set 2<span class="korean-name" lang="ko">대복삼겹 SET 2</span><span class="detail">2 servings of fresh pork belly + assorted mushrooms</span></div><span class="price">28,500</span></li>
 </ul></div>
-<div class="pager"><a href="#pork">‹　Pork</a><a href="#sides">Sides &amp; Drinks　›</a></div>
+<div class="pager"><a href="#pork">‹　Pork</a><a href="#sides">Sides　›</a></div>
 </section>
 <section class="page" id="sides" aria-labelledby="sides-heading">
 <div class="section-heading"><h2 id='sides-heading'>Side Dishes</h2><span class=unit>Prices in KRW</span></div><ul class="menu-list">
-  <li class="menu-row"><div class="name">Daebok Soybean Paste Stew<span class="korean-name" lang="ko">대복된장찌개</span></div><span class="price">3,000</span></li>
-  <li class="menu-row"><div class="name">Assorted Mushrooms<span class="korean-name" lang="ko">모듬버섯</span></div><span class="price">3,900</span></li>
-  <li class="menu-row"><div class="name">Cold Noodles in Broth<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,000</span></li>
-  <li class="menu-row"><div class="name">Spicy Mixed Cold Noodles<span class="korean-name" lang="ko">비빔냉면</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">Aged Kimchi<span class="korean-name" lang="ko">숙성묵은지</span></div><span class="price">4,000</span></li>
+  <li class="menu-row"><div class="name">King Oyster / Enoki Mushrooms<span class="korean-name" lang="ko">새송이/팽이버섯</span></div><span class="price">3,600</span></li>
+  <li class="menu-row"><div class="name">Cold Noodles in Broth<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,900</span></li>
+  <li class="menu-row"><div class="name">Spicy Mixed Cold Noodles<span class="korean-name" lang="ko">비빔냉면</span></div><span class="price">7,900</span></li>
   <li class="menu-row"><div class="name">Korean Instant Noodles in a Pot <span class="self">SELF-SERVICE</span><span class="korean-name" lang="ko">냄비라면</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">Steamed Eggs<span class="korean-name" lang="ko">계란찜</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">Flying Fish Roe Rice Balls <span class="self">SELF-SERVICE</span><span class="korean-name" lang="ko">날치알주먹밥</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">Fried Rice <span class="self">SELF-SERVICE</span><span class="korean-name" lang="ko">볶음밥</span></div><span class="price">2,000</span></li>
-  <li class="menu-row"><div class="name">Grilling Cheese<span class="korean-name" lang="ko">굽는치즈</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">Grilling Cheese<span class="korean-name" lang="ko">굽는치즈</span></div><span class="price">4,500</span></li>
   <li class="menu-row"><div class="name">Extra Ramen Noodles<span class="korean-name" lang="ko">라면사리</span></div><span class="price">2,000</span></li>
   <li class="menu-row"><div class="name">Steamed Rice<span class="korean-name" lang="ko">공기밥</span></div><span class="price">1,000</span></li>
-</ul><div class="group"><div class="section-heading"><h2>Drinks</h2></div><ul class="menu-list">
+</ul>
+<div class="pager"><a href="#beef">‹　Beef</a><a href="#drinks">Drinks　›</a></div>
+</section>
+<section class="page" id="drinks" aria-labelledby="drinks-heading">
+<div class="section-heading"><h2 id='drinks-heading'>Drinks</h2><span class=unit>Prices in KRW</span></div><ul class="menu-list">
   <li class="menu-row"><div class="name">Soju<span class="korean-name" lang="ko">소주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">Beer<span class="korean-name" lang="ko">맥주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">Makgeolli (Korean Rice Wine)<span class="korean-name" lang="ko">막걸리</span></div><span class="price">4,000</span></li>
-  <li class="menu-row"><div class="name">Chungha (Byeol / Cheong)<span class="korean-name" lang="ko">청하 (별·청)</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">Sunyang Oak Soju<span class="korean-name" lang="ko">선양오크</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">Chungha (Byeolbit / Rosé)<span class="korean-name" lang="ko">청하 (별빛/로제)</span></div><span class="price">5,000</span></li>
   <li class="menu-row"><div class="name">Bokbunja (Black Raspberry Wine)<span class="korean-name" lang="ko">복분자</span></div><span class="price">13,000</span></li>
   <li class="menu-row"><div class="name">Soft Drinks<span class="korean-name" lang="ko">음료수</span></div><span class="price">2,000</span></li>
-</ul></div>
-<div class="pager"><a href="#beef">‹　Beef &amp; Sets</a><a href="#pork">Back to pork　›</a></div>
+  <li class="menu-row"><div class="name">Homemade Ginger Sikhye (Sweet Rice Drink)<span class="korean-name" lang="ko">수제생강식혜</span></div><span class="price">2,000</span></li>
+</ul>
+<div class="pager"><a href="#sides">‹　Sides</a><a href="#pork">Back to pork　›</a></div>
 </section>
 </main>
 <footer lang="ko">대복삼겹</footer>
 </div>
 <script>
-  // 한 HTML 파일에서 세 개 메뉴 화면을 전환합니다.
+  // 한 HTML 파일에서 네 개 메뉴 화면을 전환합니다.
   // 해시 주소 예: menu.html#beef (소고기 페이지 직접 열기)
   const pages = Array.from(document.querySelectorAll('.page'));
   const navLinks = Array.from(document.querySelectorAll('nav [data-page]'));

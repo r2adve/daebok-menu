@@ -67,78 +67,83 @@
     .language-choice:hover,.language-link:hover{border-color:var(--red)}
     @media print{.language-link{display:none}}
 
-    /* Compact, single-row menu header */
-    .menu-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
-    html .menu-header .title{flex:1;min-width:0;margin:0;font-size:clamp(17px,5.1vw,24px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
-    html .menu-header .language-link{flex:none;min-height:38px;margin:0;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap}
-    nav{padding-top:6px;padding-bottom:6px}
-    nav a{min-height:44px}
-    main{padding-top:14px}
-    @media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
-    @media print{html .menu-header .language-link{display:none}}
-
+/* Compact, single-row menu header */
+.menu-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
+html .menu-header .title{flex:1;min-width:0;margin:0;font-size:clamp(17px,5.1vw,24px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
+html .menu-header .language-link{flex:none;min-height:38px;margin:0;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap}
+nav{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:6px;padding-bottom:6px}
+nav a{min-height:44px;font-size:13px;padding-inline:2px}
+main{padding-top:14px}
+@media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
+@media print{html .menu-header .language-link{display:none}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="menu-header"><h1 class="title">Daebok 五花肉</h1><a class="language-link" href="index.html">选择语言</a></header>
-<nav aria-label="菜单分类"><a href="#pork" data-page="pork" aria-current="page">猪肉</a><a href="#beef" data-page="beef">牛肉与套餐</a><a href="#sides" data-page="sides">配菜与饮品</a></nav>
+<nav aria-label="菜单分类"><a href="#pork" data-page="pork" aria-current="page">猪肉</a><a href="#beef" data-page="beef">牛肉</a><a href="#sides" data-page="sides">配菜</a><a href="#drinks" data-page="drinks">饮品</a></nav>
 <main>
 <section class="page" id="pork" aria-labelledby="pork-heading">
-<div class="section-heading"><h2 id='pork-heading'>猪肉</h2><span class=unit>价格单位：韩元</span></div><div class="notice">首次点单薄切五花肉或薄切牛五花肉需点 <strong>5份</strong></div><ul class="menu-list">
+<div class="section-heading"><h2 id='pork-heading'>猪肉</h2><span class=unit>价格单位：韩元</span></div><div class="notice">薄切猪五花肉单点 <strong>5份起</strong></div><ul class="menu-list">
   <li class="menu-row"><div class="name">猪肉拼盘 <span class="weight">600g</span><span class="korean-name" lang="ko">돼지한판</span></div><span class="price">39,000</span></li>
   <li class="menu-row"><div class="name">薄切猪五花肉 <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">韩国产</span></div><span class="price">4,300</span></li>
   <li class="menu-row"><div class="name">韩式辣酱薄切五花肉 <span class="weight">100g</span><span class="korean-name" lang="ko">고추장매운대패</span><span class="detail">韩国产</span></div><span class="price">5,300</span></li>
-  <li class="menu-row"><div class="name">冷冻五花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">进口</span></div><span class="price">7,800</span></li>
-  <li class="menu-row"><div class="name">新鲜五花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">韩国产</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">新鲜猪梅花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">생목살</span><span class="detail">韩国产</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">猪横膈膜肉 <span class="weight">120g</span><span class="korean-name" lang="ko">갈매기살</span><span class="detail">韩国产</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">猪颈肉 <span class="weight">120g</span><span class="korean-name" lang="ko">항정살</span><span class="detail">进口</span></div><span class="price">11,900</span></li>
+  <li class="menu-row"><div class="name">冷冻五花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">进口 · 单点3份起</span></div><span class="price">7,800</span></li>
+  <li class="menu-row"><div class="name">新鲜五花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">韩国产</span></div><span class="price">13,900</span></li>
+  <li class="menu-row"><div class="name">新鲜猪梅花肉 <span class="weight">180g</span><span class="korean-name" lang="ko">생목살</span><span class="detail">韩国产</span></div><span class="price">12,900</span></li>
+  <li class="menu-row"><div class="name">猪横膈膜肉 <span class="weight">120g</span><span class="korean-name" lang="ko">갈매기살</span><span class="detail">韩国产</span></div><span class="price">13,900</span></li>
+  <li class="menu-row"><div class="name">猪颈肉 <span class="weight">120g</span><span class="korean-name" lang="ko">항정살</span><span class="detail">进口</span></div><span class="price">12,900</span></li>
   <li class="menu-row"><div class="name">猪皮 <span class="weight">150g</span><span class="korean-name" lang="ko">돼지껍데기</span><span class="detail">韩国产</span></div><span class="price">6,900</span></li>
   <li class="menu-row"><div class="name">猪五花肉卷虾 <span class="weight">8个</span><span class="korean-name" lang="ko">새우품은대패말이</span></div><span class="price">6,900</span></li>
   <li class="menu-row"><div class="name">猪五花肉卷金针菇 <span class="weight">8个</span><span class="korean-name" lang="ko">팽이품은대패말이</span></div><span class="price">6,900</span></li>
 </ul>
-<div class="pager"><a href="#beef">牛肉与套餐　›</a></div>
+<div class="pager"><a href="#beef">牛肉　›</a></div>
 </section>
 <section class="page" id="beef" aria-labelledby="beef-heading">
-<div class="section-heading"><h2 id='beef-heading'>牛肉</h2><span class=unit>价格单位：韩元</span></div><div class="notice">首次点单薄切五花肉或薄切牛五花肉需点 <strong>5份</strong></div><ul class="menu-list">
-  <li class="menu-row"><div class="name">薄切牛胸肉 <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">美国产／进口</span></div><span class="price">6,900</span></li>
-  <li class="menu-row"><div class="name">薄切牛五花肉 <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">美国产／进口</span></div><span class="price">5,500</span></li>
-  <li class="menu-row"><div class="name">无骨牛肋条肉 <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">美国产／进口</span></div><span class="price">11,900</span></li>
+<div class="section-heading"><h2 id='beef-heading'>牛肉</h2><span class=unit>价格单位：韩元</span></div><div class="notice">薄切牛五花肉单点 <strong>4份起</strong></div><ul class="menu-list">
+  <li class="menu-row"><div class="name">薄切牛胸肉 <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">美国产／进口 · 单点3份起</span></div><span class="price">8,900</span></li>
+  <li class="menu-row"><div class="name">薄切牛五花肉 <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">美国产／进口</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">无骨牛肋条肉 <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">美国产／进口</span></div><span class="price">13,900</span></li>
 </ul><div class="group"><div class="section-heading"><h2>套餐</h2></div><ul class="menu-list sets">
-  <li class="menu-row"><div class="name">Daebok 五花肉套餐1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">新鲜五花肉2份＋陈年泡菜</span></div><span class="price">25,900</span></li>
-  <li class="menu-row"><div class="name">Daebok 五花肉套餐2<span class="korean-name" lang="ko">대복삼겹 SET 2</span><span class="detail">新鲜五花肉2份＋什锦蘑菇</span></div><span class="price">25,900</span></li>
+  <li class="menu-row"><div class="name">Daebok 五花肉套餐1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">新鲜五花肉2份＋陈年泡菜</span></div><span class="price">29,000</span></li>
+  <li class="menu-row"><div class="name">Daebok 五花肉套餐2<span class="korean-name" lang="ko">대복삼겹 SET 2</span><span class="detail">新鲜五花肉2份＋什锦蘑菇</span></div><span class="price">28,500</span></li>
 </ul></div>
-<div class="pager"><a href="#pork">‹　猪肉</a><a href="#sides">配菜与饮品　›</a></div>
+<div class="pager"><a href="#pork">‹　猪肉</a><a href="#sides">配菜　›</a></div>
 </section>
 <section class="page" id="sides" aria-labelledby="sides-heading">
 <div class="section-heading"><h2 id='sides-heading'>配菜</h2><span class=unit>价格单位：韩元</span></div><ul class="menu-list">
-  <li class="menu-row"><div class="name">Daebok 韩式大酱汤<span class="korean-name" lang="ko">대복된장찌개</span></div><span class="price">3,000</span></li>
-  <li class="menu-row"><div class="name">什锦蘑菇<span class="korean-name" lang="ko">모듬버섯</span></div><span class="price">3,900</span></li>
-  <li class="menu-row"><div class="name">水冷面<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,000</span></li>
-  <li class="menu-row"><div class="name">韩式辣拌冷面<span class="korean-name" lang="ko">비빔냉면</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">陈年泡菜<span class="korean-name" lang="ko">숙성묵은지</span></div><span class="price">4,000</span></li>
+  <li class="menu-row"><div class="name">杏鲍菇／金针菇<span class="korean-name" lang="ko">새송이/팽이버섯</span></div><span class="price">3,600</span></li>
+  <li class="menu-row"><div class="name">水冷面<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,900</span></li>
+  <li class="menu-row"><div class="name">韩式辣拌冷面<span class="korean-name" lang="ko">비빔냉면</span></div><span class="price">7,900</span></li>
   <li class="menu-row"><div class="name">锅煮方便面 <span class="self">自助</span><span class="korean-name" lang="ko">냄비라면</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">韩式蒸蛋<span class="korean-name" lang="ko">계란찜</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">飞鱼籽饭团 <span class="self">自助</span><span class="korean-name" lang="ko">날치알주먹밥</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">炒饭 <span class="self">自助</span><span class="korean-name" lang="ko">볶음밥</span></div><span class="price">2,000</span></li>
-  <li class="menu-row"><div class="name">烤奶酪<span class="korean-name" lang="ko">굽는치즈</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">烤奶酪<span class="korean-name" lang="ko">굽는치즈</span></div><span class="price">4,500</span></li>
   <li class="menu-row"><div class="name">加面<span class="korean-name" lang="ko">라면사리</span></div><span class="price">2,000</span></li>
   <li class="menu-row"><div class="name">米饭<span class="korean-name" lang="ko">공기밥</span></div><span class="price">1,000</span></li>
-</ul><div class="group"><div class="section-heading"><h2>饮品</h2></div><ul class="menu-list">
+</ul>
+<div class="pager"><a href="#beef">‹　牛肉</a><a href="#drinks">饮品　›</a></div>
+</section>
+<section class="page" id="drinks" aria-labelledby="drinks-heading">
+<div class="section-heading"><h2 id='drinks-heading'>饮品</h2><span class=unit>价格单位：韩元</span></div><ul class="menu-list">
   <li class="menu-row"><div class="name">韩式烧酒<span class="korean-name" lang="ko">소주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">啤酒<span class="korean-name" lang="ko">맥주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">马格利米酒<span class="korean-name" lang="ko">막걸리</span></div><span class="price">4,000</span></li>
-  <li class="menu-row"><div class="name">清河米酒（星／清）<span class="korean-name" lang="ko">청하 (별·청)</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">Sunyang Oak 烧酒<span class="korean-name" lang="ko">선양오크</span></div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">清河米酒（星光／桃红）<span class="korean-name" lang="ko">청하 (별빛/로제)</span></div><span class="price">5,000</span></li>
   <li class="menu-row"><div class="name">覆盆子酒<span class="korean-name" lang="ko">복분자</span></div><span class="price">13,000</span></li>
   <li class="menu-row"><div class="name">软饮<span class="korean-name" lang="ko">음료수</span></div><span class="price">2,000</span></li>
-</ul></div>
-<div class="pager"><a href="#beef">‹　牛肉与套餐</a><a href="#pork">返回猪肉菜单　›</a></div>
+  <li class="menu-row"><div class="name">自制姜味甜米饮<span class="korean-name" lang="ko">수제생강식혜</span></div><span class="price">2,000</span></li>
+</ul>
+<div class="pager"><a href="#sides">‹　配菜</a><a href="#pork">返回猪肉菜单　›</a></div>
 </section>
 </main>
 <footer lang="ko">대복삼겹</footer>
 </div>
 <script>
-  // 한 HTML 파일에서 세 개 메뉴 화면을 전환합니다.
+  // 한 HTML 파일에서 네 개 메뉴 화면을 전환합니다.
   // 해시 주소 예: menu.html#beef (소고기 페이지 직접 열기)
   const pages = Array.from(document.querySelectorAll('.page'));
   const navLinks = Array.from(document.querySelectorAll('nav [data-page]'));

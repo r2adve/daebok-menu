@@ -67,78 +67,83 @@
     .language-choice:hover,.language-link:hover{border-color:var(--red)}
     @media print{.language-link{display:none}}
 
-    /* Compact, single-row menu header */
-    .menu-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
-    html .menu-header .title{flex:1;min-width:0;margin:0;font-size:clamp(17px,5.1vw,24px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
-    html .menu-header .language-link{flex:none;min-height:38px;margin:0;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap}
-    nav{padding-top:6px;padding-bottom:6px}
-    nav a{min-height:44px}
-    main{padding-top:14px}
-    @media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
-    @media print{html .menu-header .language-link{display:none}}
-
+/* Compact, single-row menu header */
+.menu-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;text-align:left}
+html .menu-header .title{flex:1;min-width:0;margin:0;font-size:clamp(17px,5.1vw,24px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
+html .menu-header .language-link{flex:none;min-height:38px;margin:0;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap}
+nav{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:6px;padding-bottom:6px}
+nav a{min-height:44px;font-size:13px;padding-inline:2px}
+main{padding-top:14px}
+@media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
+@media print{html .menu-header .language-link{display:none}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="menu-header"><h1 class="title">대복삼겹</h1><a class="language-link" href="index.html">언어 선택</a></header>
-<nav aria-label="메뉴 분류"><a href="#pork" data-page="pork" aria-current="page">돼지고기</a><a href="#beef" data-page="beef">소고기·세트</a><a href="#sides" data-page="sides">곁들임·주류</a></nav>
+<nav aria-label="메뉴 분류"><a href="#pork" data-page="pork" aria-current="page">돼지고기</a><a href="#beef" data-page="beef">소고기</a><a href="#sides" data-page="sides">곁들임</a><a href="#drinks" data-page="drinks">마실거리</a></nav>
 <main>
 <section class="page" id="pork" aria-labelledby="pork-heading">
-<div class="section-heading"><h2 id='pork-heading'>돼지고기</h2><span class=unit>단위: 원</span></div><div class="notice">대패삼겹살·우삼겹 첫 주문 <strong>5인분</strong></div><ul class="menu-list">
+<div class="section-heading"><h2 id='pork-heading'>돼지고기</h2><span class=unit>단위: 원</span></div><div class="notice">대패삼겹살 단품 주문 시 <strong>5인분</strong></div><ul class="menu-list">
   <li class="menu-row"><div class="name">돼지한판 <span class="weight">600g</span></div><span class="price">39,000</span></li>
   <li class="menu-row"><div class="name">대패삼겹살 <span class="weight">100g</span><span class="detail">국내산</span></div><span class="price">4,300</span></li>
   <li class="menu-row"><div class="name">고추장매운대패 <span class="weight">100g</span><span class="detail">국내산</span></div><span class="price">5,300</span></li>
-  <li class="menu-row"><div class="name">냉동삼겹살 <span class="weight">180g</span><span class="detail">수입산</span></div><span class="price">7,800</span></li>
-  <li class="menu-row"><div class="name">생삼겹살 <span class="weight">180g</span><span class="detail">국내산</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">생목살 <span class="weight">180g</span><span class="detail">국내산</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">갈매기살 <span class="weight">120g</span><span class="detail">국내산</span></div><span class="price">11,900</span></li>
-  <li class="menu-row"><div class="name">항정살 <span class="weight">120g</span><span class="detail">수입산</span></div><span class="price">11,900</span></li>
+  <li class="menu-row"><div class="name">냉동삼겹살 <span class="weight">180g</span><span class="detail">수입산 · 단품 주문 시 기본 3인분</span></div><span class="price">7,800</span></li>
+  <li class="menu-row"><div class="name">생삼겹살 <span class="weight">180g</span><span class="detail">국내산</span></div><span class="price">13,900</span></li>
+  <li class="menu-row"><div class="name">생목살 <span class="weight">180g</span><span class="detail">국내산</span></div><span class="price">12,900</span></li>
+  <li class="menu-row"><div class="name">갈매기살 <span class="weight">120g</span><span class="detail">국내산</span></div><span class="price">13,900</span></li>
+  <li class="menu-row"><div class="name">항정살 <span class="weight">120g</span><span class="detail">수입산</span></div><span class="price">12,900</span></li>
   <li class="menu-row"><div class="name">돼지껍데기 <span class="weight">150g</span><span class="detail">국내산</span></div><span class="price">6,900</span></li>
   <li class="menu-row"><div class="name">새우품은대패말이 <span class="weight">8마리</span></div><span class="price">6,900</span></li>
   <li class="menu-row"><div class="name">팽이품은대패말이 <span class="weight">8마리</span></div><span class="price">6,900</span></li>
 </ul>
-<div class="pager"><a href="#beef">소고기·세트　›</a></div>
+<div class="pager"><a href="#beef">소고기　›</a></div>
 </section>
 <section class="page" id="beef" aria-labelledby="beef-heading">
-<div class="section-heading"><h2 id='beef-heading'>소고기</h2><span class=unit>단위: 원</span></div><div class="notice">대패삼겹살·우삼겹 첫 주문 <strong>5인분</strong></div><ul class="menu-list">
-  <li class="menu-row"><div class="name">차돌박이 <span class="weight">100g</span><span class="detail">미국산/수입산</span></div><span class="price">6,900</span></li>
-  <li class="menu-row"><div class="name">우삼겹대패 <span class="weight">100g</span><span class="detail">미국산/수입산</span></div><span class="price">5,500</span></li>
-  <li class="menu-row"><div class="name">소갈비살 <span class="weight">120g</span><span class="detail">미국산/수입산</span></div><span class="price">11,900</span></li>
+<div class="section-heading"><h2 id='beef-heading'>소고기</h2><span class=unit>단위: 원</span></div><div class="notice">우삼겹대패 단품 주문 시 <strong>4인분</strong></div><ul class="menu-list">
+  <li class="menu-row"><div class="name">차돌박이 <span class="weight">100g</span><span class="detail">미국산/수입산 · 단품 주문 시 기본 3인분</span></div><span class="price">8,900</span></li>
+  <li class="menu-row"><div class="name">우삼겹대패 <span class="weight">100g</span><span class="detail">미국산/수입산</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">소갈비살 <span class="weight">120g</span><span class="detail">미국산/수입산</span></div><span class="price">13,900</span></li>
 </ul><div class="group"><div class="section-heading"><h2>세트 메뉴</h2></div><ul class="menu-list sets">
-  <li class="menu-row"><div class="name">대복삼겹 SET 1<span class="detail">생삼겹 2인분 + 숙성묵은지</span></div><span class="price">25,900</span></li>
-  <li class="menu-row"><div class="name">대복삼겹 SET 2<span class="detail">생삼겹 2인분 + 모듬버섯</span></div><span class="price">25,900</span></li>
+  <li class="menu-row"><div class="name">대복삼겹 SET 1<span class="detail">생삼겹 2인분 + 숙성묵은지</span></div><span class="price">29,000</span></li>
+  <li class="menu-row"><div class="name">대복삼겹 SET 2<span class="detail">생삼겹 2인분 + 모듬버섯</span></div><span class="price">28,500</span></li>
 </ul></div>
-<div class="pager"><a href="#pork">‹　돼지고기</a><a href="#sides">곁들임·주류　›</a></div>
+<div class="pager"><a href="#pork">‹　돼지고기</a><a href="#sides">곁들임　›</a></div>
 </section>
 <section class="page" id="sides" aria-labelledby="sides-heading">
 <div class="section-heading"><h2 id='sides-heading'>곁들임</h2><span class=unit>단위: 원</span></div><ul class="menu-list">
-  <li class="menu-row"><div class="name">대복된장찌개</div><span class="price">3,000</span></li>
-  <li class="menu-row"><div class="name">모듬버섯</div><span class="price">3,900</span></li>
-  <li class="menu-row"><div class="name">물냉면</div><span class="price">6,000</span></li>
-  <li class="menu-row"><div class="name">비빔냉면</div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">숙성묵은지</div><span class="price">4,000</span></li>
+  <li class="menu-row"><div class="name">새송이/팽이버섯</div><span class="price">3,600</span></li>
+  <li class="menu-row"><div class="name">물냉면</div><span class="price">6,900</span></li>
+  <li class="menu-row"><div class="name">비빔냉면</div><span class="price">7,900</span></li>
   <li class="menu-row"><div class="name">냄비라면 <span class="self">SELF</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">계란찜</div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">날치알주먹밥 <span class="self">SELF</span></div><span class="price">3,000</span></li>
   <li class="menu-row"><div class="name">볶음밥 <span class="self">SELF</span></div><span class="price">2,000</span></li>
-  <li class="menu-row"><div class="name">굽는치즈</div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">굽는치즈</div><span class="price">4,500</span></li>
   <li class="menu-row"><div class="name">라면사리</div><span class="price">2,000</span></li>
   <li class="menu-row"><div class="name">공기밥</div><span class="price">1,000</span></li>
-</ul><div class="group"><div class="section-heading"><h2>마실거리</h2></div><ul class="menu-list">
+</ul>
+<div class="pager"><a href="#beef">‹　소고기</a><a href="#drinks">마실거리　›</a></div>
+</section>
+<section class="page" id="drinks" aria-labelledby="drinks-heading">
+<div class="section-heading"><h2 id='drinks-heading'>마실거리</h2><span class=unit>단위: 원</span></div><ul class="menu-list">
   <li class="menu-row"><div class="name">소주</div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">맥주</div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">막걸리</div><span class="price">4,000</span></li>
-  <li class="menu-row"><div class="name">청하 (별·청)</div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">선양오크</div><span class="price">5,000</span></li>
+  <li class="menu-row"><div class="name">청하 (별빛/로제)</div><span class="price">5,000</span></li>
   <li class="menu-row"><div class="name">복분자</div><span class="price">13,000</span></li>
   <li class="menu-row"><div class="name">음료수</div><span class="price">2,000</span></li>
-</ul></div>
-<div class="pager"><a href="#beef">‹　소고기·세트</a><a href="#pork">처음으로　›</a></div>
+  <li class="menu-row"><div class="name">수제생강식혜</div><span class="price">2,000</span></li>
+</ul>
+<div class="pager"><a href="#sides">‹　곁들임</a><a href="#pork">처음으로　›</a></div>
 </section>
 </main>
 <footer lang="ko">대복삼겹</footer>
 </div>
 <script>
-  // 한 HTML 파일에서 세 개 메뉴 화면을 전환합니다.
+  // 한 HTML 파일에서 네 개 메뉴 화면을 전환합니다.
   // 해시 주소 예: menu.html#beef (소고기 페이지 직접 열기)
   const pages = Array.from(document.querySelectorAll('.page'));
   const navLinks = Array.from(document.querySelectorAll('nav [data-page]'));
