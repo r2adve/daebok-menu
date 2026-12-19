@@ -76,6 +76,10 @@ nav a{min-height:44px;font-size:13px;padding-inline:2px}
 main{padding-top:14px}
 @media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
 @media print{html .menu-header .language-link{display:none}}
+/* Start each tab directly with the menu list. */
+main{padding-top:8px}
+.order-min{color:var(--red);font-weight:750}
+@media print{section.page::before{content:attr(data-print-heading);display:block;font-size:20px;font-weight:850;margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -83,10 +87,10 @@ main{padding-top:14px}
 <header class="menu-header"><h1 class="title">デボクサムギョプ</h1><a class="language-link" href="index.html">言語選択</a></header>
 <nav aria-label="メニューの種類"><a href="#pork" data-page="pork" aria-current="page">豚肉</a><a href="#beef" data-page="beef">牛肉</a><a href="#sides" data-page="sides">サイド</a><a href="#drinks" data-page="drinks">飲み物</a></nav>
 <main>
-<section class="page" id="pork" aria-labelledby="pork-heading">
-<div class="section-heading"><h2 id='pork-heading'>豚肉</h2><span class=unit>価格：韓国ウォン</span></div><div class="notice">薄切りサムギョプサルの単品注文は <strong>5人前から</strong></div><ul class="menu-list">
+<section class="page" id="pork" aria-label="豚肉" data-print-heading="豚肉 · 価格：韓国ウォン">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">豚肉盛り合わせ <span class="weight">600g</span><span class="korean-name" lang="ko">돼지한판</span></div><span class="price">39,000</span></li>
-  <li class="menu-row"><div class="name">薄切りサムギョプサル <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">韓国産</span></div><span class="price">4,300</span></li>
+  <li class="menu-row"><div class="name">薄切りサムギョプサル <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">韓国産</span><span class="detail order-min">単品注文は5人前から</span></div><span class="price">4,300</span></li>
   <li class="menu-row"><div class="name">コチュジャン辛口薄切りサムギョプサル <span class="weight">100g</span><span class="korean-name" lang="ko">고추장매운대패</span><span class="detail">韓国産</span></div><span class="price">5,300</span></li>
   <li class="menu-row"><div class="name">冷凍サムギョプサル <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">輸入品・単品注文は3人前から</span></div><span class="price">7,800</span></li>
   <li class="menu-row"><div class="name">生サムギョプサル <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">韓国産</span></div><span class="price">13,900</span></li>
@@ -99,10 +103,10 @@ main{padding-top:14px}
 </ul>
 <div class="pager"><a href="#beef">牛肉　›</a></div>
 </section>
-<section class="page" id="beef" aria-labelledby="beef-heading">
-<div class="section-heading"><h2 id='beef-heading'>牛肉</h2><span class=unit>価格：韓国ウォン</span></div><div class="notice">薄切り牛バラ肉の単品注文は <strong>4人前から</strong></div><ul class="menu-list">
+<section class="page" id="beef" aria-label="牛肉" data-print-heading="牛肉 · 価格：韓国ウォン">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">薄切り牛胸バラ肉（チャドルバギ） <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">米国産／輸入品・単品注文は3人前から</span></div><span class="price">8,900</span></li>
-  <li class="menu-row"><div class="name">薄切り牛バラ肉 <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">米国産／輸入品</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">薄切り牛バラ肉 <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">米国産／輸入品</span><span class="detail order-min">単品注文は4人前から</span></div><span class="price">6,500</span></li>
   <li class="menu-row"><div class="name">骨なし牛カルビ <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">米国産／輸入品</span></div><span class="price">13,900</span></li>
 </ul><div class="group"><div class="section-heading"><h2>セットメニュー</h2></div><ul class="menu-list sets">
   <li class="menu-row"><div class="name">デボクサムギョプセット1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">生サムギョプサル2人前＋熟成キムチ</span></div><span class="price">29,000</span></li>
@@ -110,8 +114,8 @@ main{padding-top:14px}
 </ul></div>
 <div class="pager"><a href="#pork">‹　豚肉</a><a href="#sides">サイド　›</a></div>
 </section>
-<section class="page" id="sides" aria-labelledby="sides-heading">
-<div class="section-heading"><h2 id='sides-heading'>サイドメニュー</h2><span class=unit>価格：韓国ウォン</span></div><ul class="menu-list">
+<section class="page" id="sides" aria-label="サイドメニュー" data-print-heading="サイドメニュー · 価格：韓国ウォン">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">熟成キムチ<span class="korean-name" lang="ko">숙성묵은지</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">エリンギ／えのき<span class="korean-name" lang="ko">새송이/팽이버섯</span></div><span class="price">3,600</span></li>
   <li class="menu-row"><div class="name">水冷麺<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,900</span></li>
@@ -126,8 +130,8 @@ main{padding-top:14px}
 </ul>
 <div class="pager"><a href="#beef">‹　牛肉</a><a href="#drinks">飲み物　›</a></div>
 </section>
-<section class="page" id="drinks" aria-labelledby="drinks-heading">
-<div class="section-heading"><h2 id='drinks-heading'>飲み物</h2><span class=unit>価格：韓国ウォン</span></div><ul class="menu-list">
+<section class="page" id="drinks" aria-label="飲み物" data-print-heading="飲み物 · 価格：韓国ウォン">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">韓国焼酎<span class="korean-name" lang="ko">소주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">ビール<span class="korean-name" lang="ko">맥주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">マッコリ<span class="korean-name" lang="ko">막걸리</span></div><span class="price">4,000</span></li>
@@ -140,7 +144,7 @@ main{padding-top:14px}
 <div class="pager"><a href="#sides">‹　サイド</a><a href="#pork">豚肉メニューへ　›</a></div>
 </section>
 </main>
-<footer lang="ko">대복삼겹</footer>
+<footer><span lang="ko">대복삼겹</span> · <span class="unit">価格：韓国ウォン</span></footer>
 </div>
 <script>
   // 한 HTML 파일에서 네 개 메뉴 화면을 전환합니다.

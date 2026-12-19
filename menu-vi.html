@@ -76,6 +76,10 @@ nav a{min-height:44px;font-size:13px;padding-inline:2px}
 main{padding-top:14px}
 @media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
 @media print{html .menu-header .language-link{display:none}}
+/* Start each tab directly with the menu list. */
+main{padding-top:8px}
+.order-min{color:var(--red);font-weight:750}
+@media print{section.page::before{content:attr(data-print-heading);display:block;font-size:20px;font-weight:850;margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -83,10 +87,10 @@ main{padding-top:14px}
 <header class="menu-header"><h1 class="title">Daebok Samgyeop</h1><a class="language-link" href="index.html">Ngôn ngữ</a></header>
 <nav aria-label="Danh mục thực đơn"><a href="#pork" data-page="pork" aria-current="page">Thịt heo</a><a href="#beef" data-page="beef">Thịt bò</a><a href="#sides" data-page="sides">Món phụ</a><a href="#drinks" data-page="drinks">Đồ uống</a></nav>
 <main>
-<section class="page" id="pork" aria-labelledby="pork-heading">
-<div class="section-heading"><h2 id='pork-heading'>Thịt heo</h2><span class=unit>Giá tính bằng won (KRW)</span></div><div class="notice">Ba chỉ heo thái mỏng gọi riêng: <strong>tối thiểu 5 phần</strong></div><ul class="menu-list">
+<section class="page" id="pork" aria-label="Thịt heo" data-print-heading="Thịt heo · Giá tính bằng won (KRW)">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Đĩa thịt heo tổng hợp <span class="weight">600g</span><span class="korean-name" lang="ko">돼지한판</span></div><span class="price">39,000</span></li>
-  <li class="menu-row"><div class="name">Ba chỉ heo thái mỏng <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">Xuất xứ Hàn Quốc</span></div><span class="price">4,300</span></li>
+  <li class="menu-row"><div class="name">Ba chỉ heo thái mỏng <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">Xuất xứ Hàn Quốc</span><span class="detail order-min">Gọi riêng tối thiểu 5 phần</span></div><span class="price">4,300</span></li>
   <li class="menu-row"><div class="name">Ba chỉ heo thái mỏng sốt tương ớt Hàn Quốc <span class="weight">100g</span><span class="korean-name" lang="ko">고추장매운대패</span><span class="detail">Xuất xứ Hàn Quốc</span></div><span class="price">5,300</span></li>
   <li class="menu-row"><div class="name">Ba chỉ heo đông lạnh <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">Nhập khẩu · Gọi riêng tối thiểu 3 phần</span></div><span class="price">7,800</span></li>
   <li class="menu-row"><div class="name">Ba chỉ heo tươi <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">Xuất xứ Hàn Quốc</span></div><span class="price">13,900</span></li>
@@ -99,10 +103,10 @@ main{padding-top:14px}
 </ul>
 <div class="pager"><a href="#beef">Thịt bò　›</a></div>
 </section>
-<section class="page" id="beef" aria-labelledby="beef-heading">
-<div class="section-heading"><h2 id='beef-heading'>Thịt bò</h2><span class=unit>Giá tính bằng won (KRW)</span></div><div class="notice">Ba chỉ bò thái mỏng gọi riêng: <strong>tối thiểu 4 phần</strong></div><ul class="menu-list">
+<section class="page" id="beef" aria-label="Thịt bò" data-print-heading="Thịt bò · Giá tính bằng won (KRW)">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Gầu bò thái mỏng <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">Xuất xứ Mỹ / nhập khẩu · Gọi riêng tối thiểu 3 phần</span></div><span class="price">8,900</span></li>
-  <li class="menu-row"><div class="name">Ba chỉ bò thái mỏng <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">Xuất xứ Mỹ / nhập khẩu</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">Ba chỉ bò thái mỏng <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">Xuất xứ Mỹ / nhập khẩu</span><span class="detail order-min">Gọi riêng tối thiểu 4 phần</span></div><span class="price">6,500</span></li>
   <li class="menu-row"><div class="name">Thịt sườn bò không xương <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">Xuất xứ Mỹ / nhập khẩu</span></div><span class="price">13,900</span></li>
 </ul><div class="group"><div class="section-heading"><h2>Combo</h2></div><ul class="menu-list sets">
   <li class="menu-row"><div class="name">Combo ba chỉ Daebok 1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">2 phần ba chỉ heo tươi + kim chi ủ lâu</span></div><span class="price">29,000</span></li>
@@ -110,8 +114,8 @@ main{padding-top:14px}
 </ul></div>
 <div class="pager"><a href="#pork">‹　Thịt heo</a><a href="#sides">Món phụ　›</a></div>
 </section>
-<section class="page" id="sides" aria-labelledby="sides-heading">
-<div class="section-heading"><h2 id='sides-heading'>Món ăn kèm</h2><span class=unit>Giá tính bằng won (KRW)</span></div><ul class="menu-list">
+<section class="page" id="sides" aria-label="Món ăn kèm" data-print-heading="Món ăn kèm · Giá tính bằng won (KRW)">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Kim chi ủ lâu<span class="korean-name" lang="ko">숙성묵은지</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">Nấm đùi gà / nấm kim châm<span class="korean-name" lang="ko">새송이/팽이버섯</span></div><span class="price">3,600</span></li>
   <li class="menu-row"><div class="name">Mì lạnh nước dùng<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,900</span></li>
@@ -126,8 +130,8 @@ main{padding-top:14px}
 </ul>
 <div class="pager"><a href="#beef">‹　Thịt bò</a><a href="#drinks">Đồ uống　›</a></div>
 </section>
-<section class="page" id="drinks" aria-labelledby="drinks-heading">
-<div class="section-heading"><h2 id='drinks-heading'>Đồ uống</h2><span class=unit>Giá tính bằng won (KRW)</span></div><ul class="menu-list">
+<section class="page" id="drinks" aria-label="Đồ uống" data-print-heading="Đồ uống · Giá tính bằng won (KRW)">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Rượu soju<span class="korean-name" lang="ko">소주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">Bia<span class="korean-name" lang="ko">맥주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">Rượu gạo makgeolli<span class="korean-name" lang="ko">막걸리</span></div><span class="price">4,000</span></li>
@@ -140,7 +144,7 @@ main{padding-top:14px}
 <div class="pager"><a href="#sides">‹　Món phụ</a><a href="#pork">Về mục thịt heo　›</a></div>
 </section>
 </main>
-<footer lang="ko">대복삼겹</footer>
+<footer><span lang="ko">대복삼겹</span> · <span class="unit">Giá tính bằng won (KRW)</span></footer>
 </div>
 <script>
   // 한 HTML 파일에서 네 개 메뉴 화면을 전환합니다.

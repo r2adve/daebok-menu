@@ -76,6 +76,10 @@ nav a{min-height:44px;font-size:13px;padding-inline:2px}
 main{padding-top:14px}
 @media(max-width:350px){.menu-header{padding:8px 9px;gap:6px}html .menu-header .title{font-size:17px}html .menu-header .language-link{padding:7px 8px;font-size:11px}}
 @media print{html .menu-header .language-link{display:none}}
+/* Start each tab directly with the menu list. */
+main{padding-top:8px}
+.order-min{color:var(--red);font-weight:750}
+@media print{section.page::before{content:attr(data-print-heading);display:block;font-size:20px;font-weight:850;margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -83,10 +87,10 @@ main{padding-top:14px}
 <header class="menu-header"><h1 class="title">Daebok Samgyeop</h1><a class="language-link" href="index.html">Language</a></header>
 <nav aria-label="Menu categories"><a href="#pork" data-page="pork" aria-current="page">Pork</a><a href="#beef" data-page="beef">Beef</a><a href="#sides" data-page="sides">Sides</a><a href="#drinks" data-page="drinks">Drinks</a></nav>
 <main>
-<section class="page" id="pork" aria-labelledby="pork-heading">
-<div class="section-heading"><h2 id='pork-heading'>Pork</h2><span class=unit>Prices in KRW</span></div><div class="notice">Thin-sliced pork belly when ordered alone: <strong>5 servings minimum</strong></div><ul class="menu-list">
+<section class="page" id="pork" aria-label="Pork" data-print-heading="Pork · Prices in KRW">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Assorted Pork Platter <span class="weight">600g</span><span class="korean-name" lang="ko">돼지한판</span></div><span class="price">39,000</span></li>
-  <li class="menu-row"><div class="name">Thin-Sliced Pork Belly <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">Product of Korea</span></div><span class="price">4,300</span></li>
+  <li class="menu-row"><div class="name">Thin-Sliced Pork Belly <span class="weight">100g</span><span class="korean-name" lang="ko">대패삼겹살</span><span class="detail">Product of Korea</span><span class="detail order-min">Minimum 5 servings when ordered alone</span></div><span class="price">4,300</span></li>
   <li class="menu-row"><div class="name">Spicy Gochujang Pork Belly Slices <span class="weight">100g</span><span class="korean-name" lang="ko">고추장매운대패</span><span class="detail">Product of Korea</span></div><span class="price">5,300</span></li>
   <li class="menu-row"><div class="name">Frozen Pork Belly <span class="weight">180g</span><span class="korean-name" lang="ko">냉동삼겹살</span><span class="detail">Imported · Minimum 3 servings when ordered alone</span></div><span class="price">7,800</span></li>
   <li class="menu-row"><div class="name">Fresh Pork Belly <span class="weight">180g</span><span class="korean-name" lang="ko">생삼겹살</span><span class="detail">Product of Korea</span></div><span class="price">13,900</span></li>
@@ -99,10 +103,10 @@ main{padding-top:14px}
 </ul>
 <div class="pager"><a href="#beef">Beef　›</a></div>
 </section>
-<section class="page" id="beef" aria-labelledby="beef-heading">
-<div class="section-heading"><h2 id='beef-heading'>Beef</h2><span class=unit>Prices in KRW</span></div><div class="notice">Thin-sliced beef belly when ordered alone: <strong>4 servings minimum</strong></div><ul class="menu-list">
+<section class="page" id="beef" aria-label="Beef" data-print-heading="Beef · Prices in KRW">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Thin-Sliced Beef Brisket <span class="weight">100g</span><span class="korean-name" lang="ko">차돌박이</span><span class="detail">USA / Imported · Minimum 3 servings when ordered alone</span></div><span class="price">8,900</span></li>
-  <li class="menu-row"><div class="name">Thin-Sliced Beef Belly <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">USA / Imported</span></div><span class="price">6,500</span></li>
+  <li class="menu-row"><div class="name">Thin-Sliced Beef Belly <span class="weight">100g</span><span class="korean-name" lang="ko">우삼겹대패</span><span class="detail">USA / Imported</span><span class="detail order-min">Minimum 4 servings when ordered alone</span></div><span class="price">6,500</span></li>
   <li class="menu-row"><div class="name">Boneless Beef Rib Meat <span class="weight">120g</span><span class="korean-name" lang="ko">소갈비살</span><span class="detail">USA / Imported</span></div><span class="price">13,900</span></li>
 </ul><div class="group"><div class="section-heading"><h2>Set Menus</h2></div><ul class="menu-list sets">
   <li class="menu-row"><div class="name">Daebok Pork Belly Set 1<span class="korean-name" lang="ko">대복삼겹 SET 1</span><span class="detail">2 servings of fresh pork belly + aged kimchi</span></div><span class="price">29,000</span></li>
@@ -110,8 +114,8 @@ main{padding-top:14px}
 </ul></div>
 <div class="pager"><a href="#pork">‹　Pork</a><a href="#sides">Sides　›</a></div>
 </section>
-<section class="page" id="sides" aria-labelledby="sides-heading">
-<div class="section-heading"><h2 id='sides-heading'>Side Dishes</h2><span class=unit>Prices in KRW</span></div><ul class="menu-list">
+<section class="page" id="sides" aria-label="Side Dishes" data-print-heading="Side Dishes · Prices in KRW">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Aged Kimchi<span class="korean-name" lang="ko">숙성묵은지</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">King Oyster / Enoki Mushrooms<span class="korean-name" lang="ko">새송이/팽이버섯</span></div><span class="price">3,600</span></li>
   <li class="menu-row"><div class="name">Cold Noodles in Broth<span class="korean-name" lang="ko">물냉면</span></div><span class="price">6,900</span></li>
@@ -126,8 +130,8 @@ main{padding-top:14px}
 </ul>
 <div class="pager"><a href="#beef">‹　Beef</a><a href="#drinks">Drinks　›</a></div>
 </section>
-<section class="page" id="drinks" aria-labelledby="drinks-heading">
-<div class="section-heading"><h2 id='drinks-heading'>Drinks</h2><span class=unit>Prices in KRW</span></div><ul class="menu-list">
+<section class="page" id="drinks" aria-label="Drinks" data-print-heading="Drinks · Prices in KRW">
+<ul class="menu-list">
   <li class="menu-row"><div class="name">Soju<span class="korean-name" lang="ko">소주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">Beer<span class="korean-name" lang="ko">맥주</span></div><span class="price">4,000</span></li>
   <li class="menu-row"><div class="name">Makgeolli (Korean Rice Wine)<span class="korean-name" lang="ko">막걸리</span></div><span class="price">4,000</span></li>
@@ -140,7 +144,7 @@ main{padding-top:14px}
 <div class="pager"><a href="#sides">‹　Sides</a><a href="#pork">Back to pork　›</a></div>
 </section>
 </main>
-<footer lang="ko">대복삼겹</footer>
+<footer><span lang="ko">대복삼겹</span> · <span class="unit">Prices in KRW</span></footer>
 </div>
 <script>
   // 한 HTML 파일에서 네 개 메뉴 화면을 전환합니다.
